@@ -144,6 +144,31 @@ header .btn[href^="tel"]{white-space:nowrap;flex-shrink:0;padding:11px 18px!impo
 <section id="kiem-tra"><div class="wrap">
 <p class="kick">Bước 1</p><h2>Kiểm tra điều kiện mua nhà ở xã hội</h2>
 <p class="sub">Trả lời vài câu hỏi. Kết quả mang tính tham khảo theo quy định hiện hành; hồ sơ thực tế do chủ đầu tư và cơ quan nhà nước xét duyệt.</p>
+<style>
+.gates{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 22px}
+.gate{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(15,40,60,.07);overflow:hidden;display:flex;flex-direction:column}
+.gate .gh{background:#0f6b5a;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.gate .gh b{font-size:26px;line-height:1}
+.gate.u .gh{background:#e08a2e}
+.gate .gb{padding:12px 14px;font-size:14.5px;line-height:1.5;flex:1}
+.gate .gb .gq{font-weight:700;margin:0 0 6px}
+.gate .gb ul{margin:0;padding-left:18px}
+.gate .gf{margin:0 14px 14px;background:#eef5f3;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;text-align:center}
+.gate.u .gf{background:#fbf1e2}
+.gnote{display:grid;grid-template-columns:3fr 1fr;gap:12px;margin:-8px 0 24px;font-size:14.5px}
+.gnote div{border-radius:10px;padding:10px 14px;color:#fff;background:#0f3d4a}
+.gnote div.u{background:#e08a2e;text-align:center}
+@media(max-width:860px){.gates{grid-template-columns:1fr 1fr}.gnote{grid-template-columns:1fr}}
+@media(max-width:520px){.gates{grid-template-columns:1fr}}
+</style>
+<div class="gates">
+<div class="gate"><div class="gh"><b>1</b>Đối tượng</div><div class="gb"><p class="gq">Bạn làm nghề gì?</p><ul><li>Thuộc 1 trong 13 nhóm Điều 76 Luật Nhà ở 2023 (công nhân, công chức, thu nhập thấp, lực lượng vũ trang, người có công, gia đình có từ 02 con…)</li><li>Chưa từng hưởng chính sách nhà ở</li></ul></div><div class="gf">Giấy: Mẫu 01a / 04 / 05</div></div>
+<div class="gate"><div class="gh"><b>2</b>Nhà ở</div><div class="gb"><p class="gq">Có nhà ở Hà Nội chưa?</p><ul><li>Chưa có nhà tại Hà Nội</li><li>hoặc có nhà dưới 15 m²/người</li><li>hoặc nhà cách nơi làm việc từ 20 km (QĐ 51/2026)</li><li>Vợ và chồng đều phải đạt</li></ul></div><div class="gf">Giấy: Mẫu 02 / 03</div></div>
+<div class="gate"><div class="gh"><b>3</b>Thu nhập</div><div class="gb"><p class="gq">Bình quân 12 tháng bao nhiêu?</p><ul><li><b>≤ 25 triệu</b> độc thân</li><li><b>≤ 35 triệu</b> độc thân nuôi con</li><li><b>≤ 50 triệu</b> tổng vợ chồng</li><li>Lực lượng vũ trang: theo lương Đại tá</li></ul></div><div class="gf">Giấy: Mẫu 01a (nơi làm việc xác nhận)</div></div>
+<div class="gate u"><div class="gh"><b>4</b>Ưu tiên</div><div class="gb"><p class="gq">Có thuộc nhóm ưu tiên không?</p><ul><li>Người có công, thân nhân liệt sĩ, người khuyết tật, người tái định cư, nữ giới đứng đơn</li><li><b>Có suất riêng, không phải bốc thăm</b>; trượt suất riêng vẫn bốc thăm chung</li></ul></div><div class="gf">Không thuộc nhóm này vẫn mua được</div></div>
+</div>
+<div class="gnote"><div><b>Cổng 1 – 2 – 3 là bắt buộc:</b> thiếu một cổng là chưa đủ điều kiện. Không bắt buộc hộ khẩu Hà Nội.</div><div class="u"><b>Cổng 4 là lợi thế</b>, không loại ai</div></div>
+
 <div class="chk">
 <div class="bar"><i id="pb"></i></div>
 <div class="q on" data-k="dt"><h3>1. Bạn thuộc nhóm nào?</h3>
@@ -161,7 +186,8 @@ header .btn[href^="tel"]{white-space:nowrap;flex-shrink:0;padding:11px 18px!impo
 <div class="q" data-k="nha"><h3>3. Nhà ở hiện tại của bạn và vợ/chồng tại Hà Nội?</h3>
 <button class="opt" data-v="khong">Không đứng tên nhà ở nào tại Hà Nội</button>
 <button class="opt" data-v="nho">Có nhà nhưng bình quân dưới 15 m² sàn/người</button>
-<button class="opt" data-v="co">Có nhà từ 15 m²/người trở lên</button></div>
+<button class="opt" data-v="xa">Có nhà, nhưng nhà cách nơi làm việc từ 20 km trở lên</button>
+<button class="opt" data-v="co">Có nhà từ 15 m²/người trở lên, gần nơi làm việc</button></div>
 
 <div class="q" data-k="hn"><h3>4. Tình trạng hôn nhân?</h3>
 <button class="opt" data-v="dt">Độc thân</button><button class="opt" data-v="dtcon">Độc thân, đang nuôi con dưới 18 tuổi</button><button class="opt" data-v="kh">Đã kết hôn</button></div>
@@ -255,12 +281,13 @@ header .btn[href^="tel"]{white-space:nowrap;flex-shrink:0;padding:11px 18px!impo
 </div></section>
 <section id="ho-so"><div class="wrap">
 <p class="kick">Hồ sơ</p><h2>Hồ sơ cần chuẩn bị</h2><p class="sub">Chọn đúng nhóm của bạn. Vợ/chồng cũng phải kê khai; giấy tờ đã tích hợp trên VNeID mức 2 không phải nộp bản photo.</p>
-<div class="tabs"><button class="on" data-t="d1">Thu nhập thấp, công nhân, cán bộ</button><button data-t="d2">Lực lượng vũ trang</button><button data-t="d3">Có nhà dưới 15 m²/người</button><button data-t="d4">Người có công, hộ nghèo</button></div>
+<div class="tabs"><button class="on" data-t="d1">Thu nhập thấp, công nhân, cán bộ</button><button data-t="d2">Lực lượng vũ trang</button><button data-t="d3">Có nhà dưới 15 m²/người</button><button data-t="d4">Người có công, hộ nghèo</button><button data-t="d5">Có nhà xa nơi làm việc (QĐ 51)</button></div>
 <div class="card">
-<div class="doc on" id="d1"><ul><li><b>Mẫu 01</b> – Đơn đăng ký mua, thuê mua nhà ở xã hội (NĐ 261/2025/NĐ-CP). <span class="dl"><a href="mau-bieu/mau-01-don-dang-ky-mua-thue-mua-thue-noxh.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-01-don-dang-ky-mua-thue-mua-thue-noxh.pdf" target="_blank" rel="noopener">PDF</a></span></li><li><b>Mẫu 01a</b> – Giấy xác nhận đối tượng và thu nhập (TT 32/2025/TT-BXD): cơ quan, doanh nghiệp nơi làm việc xác nhận theo bảng lương. <span class="dl"><a href="mau-bieu/mau-01a-xac-nhan-doi-tuong-thu-nhap-tt32-2025.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-01a-xac-nhan-doi-tuong-thu-nhap-tt32-2025.pdf" target="_blank" rel="noopener">PDF</a></span></li><li>Người thu nhập thấp <b>không có hợp đồng lao động</b>: <b>Mẫu 05</b> (TT 08/2026/TT-BXD), Công an xã nơi cư trú xác nhận trong 7 ngày. <span class="dl"><a href="mau-bieu/mau-05-xac-nhan-thu-nhap-khong-hdld-tt08-2026.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-05-xac-nhan-thu-nhap-khong-hdld-tt08-2026.pdf" target="_blank" rel="noopener">PDF</a></span></li><li><b>Mẫu 02</b> – Xác nhận chưa có nhà ở tại Hà Nội (TT 08/2026/TT-BXD), cơ quan đất đai xác nhận trong 7 ngày. <span class="dl"><a href="mau-bieu/mau-02-xac-nhan-dieu-kien-nha-o-tt08-2026.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-02-xac-nhan-dieu-kien-nha-o-tt08-2026.pdf" target="_blank" rel="noopener">PDF</a></span></li><li>CCCD của người đứng đơn và vợ/chồng; giấy tờ hôn nhân (nếu có).</li></ul></div>
+<div class="doc on" id="d1"><ul><li><b>Mẫu 01</b> – Đơn đăng ký mua, thuê mua nhà ở xã hội (NĐ 261/2025/NĐ-CP). <span class="dl"><a href="mau-bieu/mau-01-don-dang-ky-mua-thue-mua-thue-noxh.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-01-don-dang-ky-mua-thue-mua-thue-noxh.pdf" target="_blank" rel="noopener">PDF</a></span></li><li><b>Mẫu 01a</b> – Giấy xác nhận đối tượng và thu nhập (TT 32/2025/TT-BXD): cơ quan, doanh nghiệp nơi làm việc xác nhận theo bảng lương. <span class="dl"><a href="mau-bieu/mau-01a-xac-nhan-doi-tuong-thu-nhap-tt32-2025.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-01a-xac-nhan-doi-tuong-thu-nhap-tt32-2025.pdf" target="_blank" rel="noopener">PDF</a></span></li><li>Người thu nhập thấp <b>không có hợp đồng lao động</b>: <b>Mẫu 05</b> (TT 08/2026/TT-BXD), Công an xã nơi cư trú xác nhận trong 7 ngày. <span class="dl"><a href="mau-bieu/mau-05-xac-nhan-thu-nhap-khong-hdld-tt08-2026.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-05-xac-nhan-thu-nhap-khong-hdld-tt08-2026.pdf" target="_blank" rel="noopener">PDF</a></span></li><li><b>Mẫu 02</b> – Xác nhận chưa có nhà ở tại Hà Nội (TT 08/2026/TT-BXD), cơ quan đất đai xác nhận trong 7 ngày. <span class="dl"><a href="mau-bieu/mau-02-xac-nhan-dieu-kien-nha-o-tt08-2026.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-02-xac-nhan-dieu-kien-nha-o-tt08-2026.pdf" target="_blank" rel="noopener">PDF</a></span></li><li>CCCD của người đứng đơn và vợ/chồng; giấy đăng ký kết hôn hoặc xác nhận tình trạng hôn nhân; giấy khai sinh của con (nếu có).</li><li>Hợp đồng lao động, quá trình đóng BHXH (với người làm công ăn lương).</li><li><b>Không bắt buộc hộ khẩu Hà Nội.</b> Người ở tỉnh khác: đăng ký tạm trú nơi đang ở, xin <b>xác nhận thông tin cư trú (CT07)</b> để kèm hồ sơ.</li></ul></div>
 <div class="doc" id="d2"><ul><li><b>Mẫu 01</b> – Đơn đăng ký (NĐ 261/2025/NĐ-CP). <span class="dl"><a href="mau-bieu/mau-01-don-dang-ky-mua-thue-mua-thue-noxh.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-01-don-dang-ky-mua-thue-mua-thue-noxh.pdf" target="_blank" rel="noopener">PDF</a></span></li><li>Giấy xác nhận đối tượng theo mẫu của Bộ Công an (TT 56/2024) hoặc Bộ Quốc phòng (TT 94/2024).</li><li><b>Mẫu 04</b> – Xác nhận thu nhập; mức trần tính theo thu nhập sĩ quan cấp Đại tá. <span class="dl"><a href="mau-bieu/mau-04-xac-nhan-thu-nhap-llvt-tt32-2025.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-04-xac-nhan-thu-nhap-llvt-tt32-2025.pdf" target="_blank" rel="noopener">PDF</a></span></li><li><b>Mẫu 02</b> – Xác nhận chưa có nhà ở tại Hà Nội (TT 08/2026/TT-BXD). <span class="dl"><a href="mau-bieu/mau-02-xac-nhan-dieu-kien-nha-o-tt08-2026.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-02-xac-nhan-dieu-kien-nha-o-tt08-2026.pdf" target="_blank" rel="noopener">PDF</a></span></li></ul></div>
 <div class="doc" id="d3"><ul><li>Hồ sơ như nhóm của bạn, thay Mẫu 02 bằng <b>Mẫu 03</b> – Xác nhận có nhà ở bình quân dưới 15 m² sàn/người (TT 05/2024/TT-BXD). <span class="dl"><a href="mau-bieu/mau-03-xac-nhan-nha-o-duoi-15m2.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-03-xac-nhan-nha-o-duoi-15m2.pdf" target="_blank" rel="noopener">PDF</a></span></li><li>Diện tích bình quân tính trên người đứng đơn, vợ/chồng, cha mẹ, con có đăng ký thường trú tại căn nhà.</li></ul></div>
 <div class="doc" id="d4"><ul><li><b>Mẫu 01</b> – Đơn đăng ký. <span class="dl"><a href="mau-bieu/mau-01-don-dang-ky-mua-thue-mua-thue-noxh.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-01-don-dang-ky-mua-thue-mua-thue-noxh.pdf" target="_blank" rel="noopener">PDF</a></span></li><li>Giấy tờ chứng minh thuộc diện người có công, hộ nghèo, cận nghèo hoặc bị thu hồi đất chưa được bồi thường bằng nhà, đất.</li><li>Bị thu hồi đất, giải tỏa nhà ở chưa được bồi thường bằng nhà, đất; đã trả lại nhà ở công vụ; học sinh, sinh viên: <b>Mẫu 01</b> – Giấy xác nhận về đối tượng (TT 08/2026/TT-BXD). <span class="dl"><a href="mau-bieu/mau-01-xac-nhan-doi-tuong-tt08-2026.docx" download>⬇ Tải Word</a> · <a href="mau-bieu/mau-01-xac-nhan-doi-tuong-tt08-2026.pdf" target="_blank" rel="noopener">PDF</a></span></li><li>Nhóm này <b>không phải chứng minh thu nhập</b>.</li></ul></div>
+<div class="doc" id="d5"><ul><li><b>Điều kiện</b> (QĐ 51/2026/QĐ-UBND TP Hà Nội, hiệu lực 28/4/2026 – 31/5/2030): có 01 nhà ở hợp pháp tại Hà Nội; nhà cách nơi làm việc <b>từ 20 km</b>; dự án cách nơi làm việc <b>ngắn hơn 2/3</b> quãng đường đó; đã làm việc ổn định, liên tục <b>đủ 06 tháng</b>; chưa mua, thuê mua NOXH tại Hà Nội; vẫn phải đủ điều kiện đối tượng và thu nhập. Vợ chồng cả hai cùng đáp ứng.</li><li><b>Cách đo</b>: đường bộ ngắn nhất trên Google Maps, chế độ ô tô; điểm nhà theo địa chỉ trên Giấy chứng nhận, điểm dự án theo địa chỉ trong chủ trương đầu tư.</li><li><b>Ví dụ</b>: nhà cách nơi làm 32 km → 2/3 là 21,3 km. Dự án cách nơi làm 18 km: đạt; dự án cách 24 km: không đạt.</li><li><b>Giấy tờ</b>: Đơn theo Mẫu 01 của QĐ 51; giấy tờ nơi làm việc (hợp đồng lao động, quyết định tuyển dụng; không có thì xin Mẫu 02 của QĐ 51); <b>Mẫu 03 của QĐ 51</b> kèm bản sao Giấy chứng nhận, nộp tại Trung tâm Phục vụ hành chính công TP để Văn phòng Đăng ký đất đai xác nhận (07 ngày làm việc).</li><li>Giấy xác nhận theo QĐ 51 chỉ có giá trị <b>06 tháng</b> – xin sát ngày nộp hồ sơ.</li></ul></div>
 <small class="src">Giấy xác nhận có giá trị 12 tháng. Không đăng ký đồng thời nhiều dự án; mỗi người chỉ mua 1 căn. Biểu mẫu tải về: Mẫu 01 (giấy xác nhận đối tượng), 02, 05 đánh máy nguyên văn Phụ lục Thông tư 08/2026/TT-BXD ngày 15/02/2026; Đơn đăng ký, Mẫu 01a, 03, 04 theo bộ biểu mẫu chủ đầu tư phát hành (NĐ 100/2024/NĐ-CP sửa đổi; TT 05/2024/TT-BXD sửa đổi bởi TT 32/2025 và TT 08/2026). Nên đối chiếu yêu cầu của từng chủ đầu tư trước khi nộp.</small>
 </div></div></section>
 
@@ -283,13 +310,13 @@ header .btn[href^="tel"]{white-space:nowrap;flex-shrink:0;padding:11px 18px!impo
 <p style="margin:18px 0 0"><a class="btn y" href="#dang-ky">Nhờ chúng tôi hướng dẫn nộp online</a></p>
 </div></section>
 <section class="alt" id="quy-trinh"><div class="wrap">
-<p class="kick">Quy trình</p><h2>Quy trình 6 bước</h2><p class="sub">Từ đăng ký đến ký hợp đồng.</p>
+<p class="kick">Quy trình</p><h2>Quy trình 6 bước</h2><p class="sub">Theo Điều 38 Nghị định 100/2024/NĐ-CP (sửa đổi bởi NĐ 54/2026/NĐ-CP).</p>
 <div class="steps">
-<div class="step"><h3>Đăng ký nhu cầu</h3><p>Theo dõi thông báo mở hồ sơ của dự án; chuẩn bị trước giấy tờ.</p></div>
-<div class="step"><h3>Nộp hồ sơ cho chủ đầu tư</h3><p>Nộp trực tiếp, qua bưu chính, trực tuyến hoặc qua nơi làm việc. Sở Xây dựng không nhận hồ sơ.</p></div>
+<div class="step"><h3>Theo dõi thông báo, chuẩn bị giấy</h3><p>Chủ đầu tư công khai số căn, diện tích, giá trên hệ thống thông tin nhà ở ít nhất 30 ngày trước khi nhận hồ sơ. Giấy xác nhận có hạn 12 tháng (theo QĐ 51 là 06 tháng) – xin sát ngày.</p></div>
+<div class="step"><h3>Nộp hồ sơ cho chủ đầu tư</h3><p>Đợt nhận kéo dài ít nhất 30 ngày; nộp trực tiếp, bưu chính, trực tuyến hoặc qua nơi làm việc. Mỗi người chỉ nộp 1 dự án tại một thời điểm. Sở Xây dựng không nhận hồ sơ.</p></div>
 <div class="step"><h3>Nhận giấy biên nhận</h3><p>Chủ đầu tư lập danh sách gửi Sở Xây dựng trong 10 ngày sau hạn nộp.</p></div>
 <div class="step"><h3>Kiểm tra trùng chính sách</h3><p>Sở Xây dựng kiểm tra người đã được hưởng chính sách nhà ở, trả lời trong 10 ngày.</p></div>
-<div class="step"><h3>Công bố danh sách, bốc thăm</h3><p>Trong 30 ngày sau hạn nộp. Bốc thăm khi hồ sơ đủ điều kiện nhiều hơn số căn, có giám sát của Sở Xây dựng, UBND và Công an xã.</p></div>
+<div class="step"><h3>Công bố danh sách, bốc thăm</h3><p>Trong 30 ngày sau hạn nộp. Hồ sơ đủ điều kiện nhiều hơn số căn thì bốc thăm, có giám sát. Nhóm ưu tiên được bố trí theo tỷ lệ, không phải bốc thăm: người có công, thân nhân liệt sĩ, người khuyết tật, người tái định cư, nữ giới đứng đơn (đơn thân hoặc chủ hộ).</p></div>
 <div class="step"><h3>Ký hợp đồng, vay vốn</h3><p>Ký khi nhà đủ điều kiện bán; vay tối đa 80% giá trị hợp đồng, tối đa 25 năm.</p></div>
 </div>
 <div class="grid g2" style="margin-top:20px">
@@ -359,6 +386,8 @@ function result(){qs.forEach(q=>q.classList.remove('on'));bk.style.display='none
   if(A.nha==='co'&&A.dt!=='uu'){st='no';li.push('Đang có nhà tại Hà Nội từ 15 m²/người trở lên – chưa đáp ứng điều kiện nhà ở.');}
   if(A.nha==='co'&&A.dt==='uu'){if(st!=='no')st='mid';li.push('Hộ bị thu hồi đất chưa được bồi thường bằng nhà, đất không xét điều kiện nhà ở; người có công, hộ nghèo, cận nghèo vẫn phải đáp ứng – cần tư vấn cụ thể.');}
   if(A.nha==='nho')li.push('Có nhà dưới 15 m²/người: dùng Mẫu 03 thay Mẫu 02.');
+  if(A.nha==='xa'){if(st!=='no')st='mid';li.push('Có nhà cách nơi làm việc từ 20 km: được mua theo QĐ 51/2026/QĐ-UBND nếu dự án cách nơi làm việc ngắn hơn 2/3 quãng đường đó và bạn đã làm việc ổn định đủ 06 tháng. Đo bằng Google Maps, chế độ ô tô. Xem mục Hồ sơ → tab "Có nhà xa nơi làm việc".');}
+  li.push('Không bắt buộc hộ khẩu Hà Nội; người ở tỉnh nên đăng ký tạm trú để xin xác nhận cư trú (CT07).');
   if(A.dt==='uu')li.push('Nhóm người có công, hộ nghèo, cận nghèo, bị thu hồi đất: không phải chứng minh thu nhập.');
   else if(A.dt==='lltv'){if(st!=='no')st='mid';li.push('Lực lượng vũ trang: trần thu nhập tính theo lương sĩ quan cấp Đại tá – cần đối chiếu bảng lương cụ thể.');}
   else if(A.tn!==undefined){const m={dt:25,dtcon:35,kh:50}[A.hn];if(A.tn>m){st='no';li.push('Thu nhập '+A.tn+' triệu vượt mức tối đa '+m+' triệu/tháng.');}else li.push('Thu nhập trong mức cho phép (tối đa '+m+' triệu/tháng).');}
